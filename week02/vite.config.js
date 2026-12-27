@@ -8,5 +8,5 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [vue()],
-  base: '/vue-traing/week02/',
+  base: '/vue-training/week02/',
 })
