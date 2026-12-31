@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from "vue";
 import axios from "axios";
 
 const version = "v2";
@@ -43,6 +43,11 @@ const login = async () => {
     } catch (error) {
         alert("登入失敗，請檢查帳號密碼");
         console.error("error", error.response?.data ?? error.message);
+
+    }
+
+    finally {
+        isLoggingIn.value = false;
     }
 };
 
@@ -96,7 +101,7 @@ onMounted(() => {
             <form @submit.prevent="login">
                 <div class="form-group">
                     <label for="username">帳號</label>
-                    <input id="username" class="form-control" type="text" v-model="user.username" autocomplete="username" placeholder="請輸入帳號" required />
+                    <input id="username" class="form-control" type="email" v-model="user.username" autocomplete="username" placeholder="請輸入帳號" required />
                 </div>
                 <div class="form-group">
                     <label for="password">密碼</label>
